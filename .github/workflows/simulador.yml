@@ -1,0 +1,43 @@
+name: Respiro Lab
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: respiro-lab
+  cancel-in-progress: false
+
+jobs:
+  simular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Executar simulador
+        run: python simulador.py
+
+      - name: Salvar historico
+        run: |
+          git config user.name "Respiro Lab Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historico.json
+
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao"
+          else
+            git commit -m "Atualizar historico do simulador"
+            git push
+          fi
