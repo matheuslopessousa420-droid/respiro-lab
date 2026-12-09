@@ -1,0 +1,23 @@
+name: Teste Binance
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Testar APIs da Binance
+        run: |
+          for host in api.binance.com data-api.binance.vision; do
+            for symbol in BTCUSDT ETHUSDT; do
+              for interval in 1m 1s; do
+                echo "Testando $host - $symbol - $interval"
+                curl -sS --max-time 20 \
+                  -w '\nHTTP Status: %{http_code}\n' \
+                  "https://$host/api/v3/klines?symbol=$symbol&interval=$interval&limit=5" || true
+                echo ""
+              done
+            done
+          done
