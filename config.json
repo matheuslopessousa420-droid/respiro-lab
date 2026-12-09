@@ -1,0 +1,22 @@
+{
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "api_url": "https://data-api.binance.vision",
+  "timeframe": "1m",
+  "price_resolution": "1s",
+  "mcginley_fast": 5,
+  "mcginley_slow": 10,
+  "min_trend_candles": 3,
+  "respiro_candles": 1,
+  "min_distance": 0,
+  "confirmation_body_larger": true,
+  "initial_balance": 1000,
+  "stake": 10,
+  "payout": 0.85,
+  "max_gales": 2,
+  "gale_multiplier": 2,
+  "entry_delays_seconds": [0, 1, 3, 5],
+  "preview_seconds": [30, 15],
+  "expiration": "candle_close",
+  "tie_result": "loss",
+  "timezone": "America/Sao_Paulo"
+}
