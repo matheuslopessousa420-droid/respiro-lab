@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respiro Lab</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #090e17;
+  --card: #111a29;
+  --border: #233044;
+  --muted: #94a3b8;
+  --green: #34d399;
+  --red: #fb7185;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #e5eaf2;
+  font: 14px system-ui, sans-serif;
+}
+main { max-width: 1100px; margin: auto; padding: 20px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -1px; }
+h2 { font-size: 17px; margin: 25px 0 12px; }
+small, .muted { color: var(--muted); }
+header { margin-bottom: 24px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+.value { font-size: 25px; font-weight: 700; margin: 8px 0; }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+select, button, input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: inherit;
+  padding: 11px;
+  border-radius: 8px;
+  font: inherit;
+}
+button { cursor: pointer; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+td, th {
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+th { color: var(--muted); font-size: 12px; }
+canvas { width: 100%; height: 230px; }
+.bar {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 12px; }
+#status { font-size: 12px; margin-top: 10px; }
+footer { color: var(--muted); margin-top: 25px; font-size: 12px; }
+@media(min-width: 750px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>LABORATORIO DE ESTRATEGIAS</small>
+  <h1>Respiro Lab</h1>
+  <p class="muted">McGinley 5/10 · BTC e ETH · M1</p>
+  <div id="status">Carregando dados...</div>
+</header>
+
+<h2>Comparacao de cenarios</h2>
+<div class="grid" id="scenarios"></div>
+
+<h2>Filtros de analise</h2>
+<div class="controls">
+  <select id="delay">
+    <option value="0">Atraso 0s</option>
+    <option value="1">Atraso 1s</option>
+    <option value="3">Atraso 3s</option>
+    <option value="5">Atraso 5s</option>
+  </select>
+  <select id="asset">
+    <option value="all">Todos os ativos</option>
+    <option value="BTCUSDT">Bitcoin</option>
+    <option value="ETHUSDT">Ethereum</option>
+  </select>
+  <select id="period">
+    <option value="all">Todo o periodo</option>
+    <option value="1">Ultimas 24h</option>
+    <option value="7">Ultimos 7 dias</option>
+    <option value="30">Ultimos 30 dias</option>
+  </select>
+  <button onclick="load()">Atualizar</button>
+</div>
+
+<h2>Indicadores</h2>
+<div class="grid" id="metrics"></div>
+
+<h2>Evolucao patrimonial</h2>
+<div class="card">
+  <canvas id="chart"></canvas>
+</div>
+
+<h2>Distribuicao dos resultados</h2>
+<div class="card" id="distribution"></div>
+
+<h2>Desempenho por ativo</h2>
+<div class="grid" id="assets"></div>
+
+<h2>Desempenho por horario</h2>
+<div class="card table-wrap">
+  <table>
+    <thead><tr>
+      <th>Hora</th><th>Ciclos</th>
+      <th>Acerto</th><th>Lucro</th>
+    </tr></thead>
+    <tbody id="hours"></tbody>
+  </table>
+</div>
+
+<h2>Historico de operacoes</h2>
+<div class="controls">
+  <button onclick="exportCSV()">Exportar CSV</button>
+</div>
+<p class="muted" id="count"></p>
+<div class="card table-wrap">
+  <table>
+    <thead><tr>
+      <th>Data/hora</th><th>Ativo</th>
+      <th>Direcao</th><th>Resultado</th>
+      <th>Lucro</th>
+    </tr></thead>
+    <tbody id="history"></tbody>
+  </table>
+</div>
+
+<footer>
+  Simulacao historica incremental. Nao executa ordens reais.
+  Payout teorico de 85%. Precos reconstruidos da Binance.
+  Os resultados nao comprovam rentabilidade na corretora.
+</footer>
+</main>
+
+<script>
+const BASE = "https://raw.githubusercontent.com/matheuslopessousa420-droid/respiro-lab/main/";
+let cycles = [];
+let selected = [];
+let initial = 1000;
+
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString("pt-BR", {
+  style: "currency", currency: "BRL"
+});
+const pct = n => n.toFixed(2).replace(".", ",") + "%";
+const cls = n => n >= 0 ? "green" : "red";
+const date = t => new Date(t).toLocaleString("pt-BR", {
+  timeZone: "America/Sao_Paulo"
+});
+
+function stats(rows) {
+  let profit = 0, balance = initial, peak = initial;
+  let dd = 0, ddPct = 0, wins = 0, direct = 0;
+  let g1 = 0, g2 = 0, losses = 0;
+  let grossWin = 0, grossLoss = 0;
+  const equity = [initial];
+
+  for (const c of rows) {
+    profit += c.profit;
+    balance += c.profit;
+    peak = Math.max(peak, balance);
+    dd = Math.max(dd, peak - balance);
+    ddPct = Math.max(ddPct, (peak-balance)/peak*100);
+    equity.push(balance);
+
+    if (c.profit > 0) grossWin += c.profit;
+    if (c.profit < 0) grossLoss -= c.profit;
+
+    if (c.result === "WIN") {
+      wins++;
+      const gale = c.operations.at(-1).gale;
+      if (gale === 0) direct++;
+      if (gale === 1) g1++;
+      if (gale === 2) g2++;
+    } else losses++;
+  }
+
+  const n = rows.length;
+  return {
+    n, profit, balance, dd, ddPct, wins,
+    direct, g1, g2, losses, equity,
+    rate: n ? wins/n*100 : 0,
+    directRate: n ? direct/n*100 : 0,
+    roi: profit/initial*100,
+    average: n ? profit/n : 0,
+    pf: grossLoss ? (grossWin/grossLoss).toFixed(2)
+      : grossWin ? "Infinito" : "-"
+  };
+}
+
+function card(label, value, sub="", color="") {
+  return `<div class="card">
+    <small>${label}</small>
+    <div class="value ${color}">${value}</div>
+    <small>${sub}</small>
+  </div>`;
+}
+
+function result(c) {
+  if (c.result !== "WIN") return "LOSS";
+  const g = c.operations.at(-1).gale;
+  return g ? "WIN G"+g : "WIN direto";
+}
+
+function render() {
+  $("scenarios").innerHTML = [0,1,3,5].map(d => {
+    const s = stats(cycles.filter(c => c.delay === d));
+    return card(
+      "Atraso "+d+"s",
+      money(s.balance),
+      `${s.n} ciclos · ${pct(s.roi)}`,
+      cls(s.profit)
+    );
+  }).join("");
+
+  const delay = Number($("delay").value);
+  const asset = $("asset").value;
+  const period = $("period").value;
+  const since = period === "all" ? 0
+    : Date.now()-Number(period)*86400000;
+
+  selected = cycles.filter(c =>
+    c.delay === delay &&
+    (asset === "all" || c.symbol === asset) &&
+    c.signal_time >= since
+  );
+
+  const s = stats(selected);
+
+  $("metrics").innerHTML = [
+    card("Lucro liquido", money(s.profit), pct(s.roi), cls(s.profit)),
+    card("Ciclos", s.n, `${s.wins} WIN / ${s.losses} LOSS`),
+    card("Acerto total", pct(s.rate)),
+    card("Acerto direto", pct(s.directRate)),
+    card("Drawdown", money(s.dd), pct(s.ddPct), "red"),
+    card("Profit factor", s.pf),
+    card("Lucro por ciclo", money(s.average)),
+    card("Perdas completas", s.losses)
+  ].join("");
+
+  const groups = [
+    ["WIN direto", s.direct, "#34d399"],
+    ["Gale 1", s.g1, "#60a5fa"],
+    ["Gale 2", s.g2, "#fbbf24"],
+    ["LOSS", s.losses, "#fb7185"]
+  ];
+
+  $("distribution").innerHTML =
+    `<div class="bar">${groups.map(([l,n,c]) =>
+      `<div style="width:${s.n?n/s.n*100:0}%;background:${c}"></div>`
+    ).join("")}</div>
+    <div class="legend">${groups.map(([l,n,c]) =>
+      `<span style="color:${c}">${l}: ${n}</span>`
+    ).join("")}</div>`;
+
+  $("assets").innerHTML = ["BTCUSDT","ETHUSDT"].map(a => {
+    const v = stats(selected.filter(c => c.symbol === a));
+    return card(a, money(v.profit),
+      `${v.n} ciclos · ${pct(v.rate)} acerto`, cls(v.profit));
+  }).join("");
+
+  const hours = Array.from({length:24},()=>[]);
+  for (const c of selected) {
+    const h = Number(new Intl.DateTimeFormat("en-GB",{
+      timeZone:"America/Sao_Paulo",
+      hour:"2-digit", hourCycle:"h23"
+    }).format(new Date(c.signal_time)));
+    hours[h].push(c);
+  }
+
+  $("hours").innerHTML = hours.map((r,h)=>{
+    if (!r.length) return "";
+    const v = stats(r);
+    return `<tr><td>${String(h).padStart(2,"0")}:00</td>
+      <td>${v.n}</td><td>${pct(v.rate)}</td>
+      <td class="${cls(v.profit)}">${money(v.profit)}</td></tr>`;
+  }).join("");
+
+  $("count").textContent =
+    `${selected.length} ciclos encontrados. Exibindo os 200 mais recentes.`;
+
+  $("history").innerHTML = selected.slice(-200).reverse().map(c =>
+    `<tr><td>${date(c.signal_time)}</td>
+    <td>${c.symbol}</td><td>${c.direction}</td>
+    <td class="${c.result==="WIN"?"green":"red"}">${result(c)}</td>
+    <td class="${cls(c.profit)}">${money(c.profit)}</td></tr>`
+  ).join("");
+
+  draw(s.equity);
+}
+
+function draw(values) {
+  const canvas = $("chart");
+  const w = canvas.clientWidth, h = 230;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = w*dpr;
+  canvas.height = h*dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr,dpr);
+
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+  if (min === max) { min -= 10; max += 10; }
+
+  const left = 65, right = 12, top = 15, bottom = 20;
+  const x = i => left+i/Math.max(1,values.length-1)*(w-left-right);
+  const y = v => top+(max-v)/(max-min)*(h-top-bottom);
+
+  ctx.font = "11px system-ui";
+  for(let i=0;i<=4;i++){
+    const v = min+(max-min)*i/4;
+    ctx.strokeStyle="#233044";
+    ctx.beginPath();
+    ctx.moveTo(left,y(v));
+    ctx.lineTo(w-right,y(v));
+    ctx.stroke();
+    ctx.fillStyle="#94a3b8";
+    ctx.fillText(v.toFixed(0),5,y(v)+4);
+  }
+
+  ctx.strokeStyle=values.at(-1)>=values[0]?"#34d399":"#fb7185";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  values.forEach((v,i)=>{
+    if(i===0) ctx.moveTo(x(i),y(v));
+    else ctx.lineTo(x(i),y(v));
+  });
+  ctx.stroke();
+  if(values.length===1){
+    ctx.fillStyle="#34d399";
+    ctx.beginPath();
+    ctx.arc(x(0),y(values[0]),3,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function exportCSV(){
+  const lines = [
+    "data;ativo;direcao;atraso;gale;entrada;expiracao;preco_entrada;preco_saida;valor;resultado;lucro"
+  ];
+  for(const c of selected){
+    for(const o of c.operations){
+      lines.push([
+        date(c.signal_time),c.symbol,c.direction,c.delay,
+        o.gale,date(o.entry_time),date(o.expiry_time),
+        o.entry_price,o.exit_price,o.stake,o.result,o.profit
+      ].join(";"));
+    }
+  }
+  const blob = new Blob(["\uFEFF"+lines.join("\n")],
+    {type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href=url;
+  a.download="respiro-lab.csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function load(){
+  try {
+    const stamp = "?t="+Date.now();
+    const [r,c] = await Promise.all([
+      fetch(BASE+"data/historico.json"+stamp,{cache:"no-store"}),
+      fetch(BASE+"config.json"+stamp,{cache:"no-store"})
+    ]);
+    if(!r.ok || !c.ok) throw new Error("Dados indisponiveis");
+    const data = await r.json();
+    const config = await c.json();
+    initial = config.initial_balance;
+    cycles = data.cycles.sort((a,b)=>
+      a.signal_time-b.signal_time ||
+      a.symbol.localeCompare(b.symbol)
+    );
+
+    const cursors = Object.values(data.cursor || {});
+    const processed = cursors.length
+      ? date(Math.min(...cursors)-60000) : "Sem dados";
+
+    $("status").textContent =
+      "Processado ate: "+processed+
+      " | Consulta: "+date(Date.now());
+    render();
+  } catch(e) {
+    $("status").textContent =
+      "Falha na atualizacao. Ultimos dados mantidos.";
+  }
+}
+
+["delay","asset","period"].forEach(id =>
+  $(id).addEventListener("change",render)
+);
+window.addEventListener("resize",()=>draw(stats(selected).equity));
+load();
+setInterval(load,60000);
+</script>
+</body>
+</html>
