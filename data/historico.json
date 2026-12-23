@@ -1,7 +1,7 @@
 {
   "cursor": {
-    "BTCUSDT": 1798003500000,
-    "ETHUSDT": 1798003500000
+    "BTCUSDT": 1798006320000,
+    "ETHUSDT": 1798006320000
   },
   "cycles": [
     {
@@ -96317,6 +96317,182 @@
           "stake": 20.0,
           "result": "WIN",
           "profit": 17.0
+        }
+      ]
+    },
+    {
+      "id": "BTCUSDT-1798005900000-0",
+      "symbol": "BTCUSDT",
+      "direction": "CALL",
+      "signal_time": 1798005900000,
+      "delay": 0,
+      "result": "LOSS",
+      "profit": -70.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798005900000,
+          "expiry_time": 1798005960000,
+          "entry_price": "47167.18000000",
+          "exit_price": "47161.10000000",
+          "entry_second_trades": 161,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798005960000,
+          "expiry_time": 1798006020000,
+          "entry_price": "47161.10000000",
+          "exit_price": "47150.04000000",
+          "entry_second_trades": 0,
+          "stake": 20.0,
+          "result": "LOSS",
+          "profit": -20.0
+        },
+        {
+          "gale": 2,
+          "entry_time": 1798006020000,
+          "expiry_time": 1798006080000,
+          "entry_price": "47150.04000000",
+          "exit_price": "47119.01000000",
+          "entry_second_trades": 160,
+          "stake": 40.0,
+          "result": "LOSS",
+          "profit": -40.0
+        }
+      ]
+    },
+    {
+      "id": "BTCUSDT-1798005900000-1",
+      "symbol": "BTCUSDT",
+      "direction": "CALL",
+      "signal_time": 1798005900000,
+      "delay": 1,
+      "result": "LOSS",
+      "profit": -70.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798005901000,
+          "expiry_time": 1798005960000,
+          "entry_price": "47162.66000000",
+          "exit_price": "47161.10000000",
+          "entry_second_trades": 3,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798005961000,
+          "expiry_time": 1798006020000,
+          "entry_price": "47161.10000000",
+          "exit_price": "47150.04000000",
+          "entry_second_trades": 93,
+          "stake": 20.0,
+          "result": "LOSS",
+          "profit": -20.0
+        },
+        {
+          "gale": 2,
+          "entry_time": 1798006021000,
+          "expiry_time": 1798006080000,
+          "entry_price": "47145.04000000",
+          "exit_price": "47119.01000000",
+          "entry_second_trades": 0,
+          "stake": 40.0,
+          "result": "LOSS",
+          "profit": -40.0
+        }
+      ]
+    },
+    {
+      "id": "BTCUSDT-1798005900000-3",
+      "symbol": "BTCUSDT",
+      "direction": "CALL",
+      "signal_time": 1798005900000,
+      "delay": 3,
+      "result": "LOSS",
+      "profit": -70.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798005903000,
+          "expiry_time": 1798005960000,
+          "entry_price": "47170.48000000",
+          "exit_price": "47161.10000000",
+          "entry_second_trades": 56,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798005963000,
+          "expiry_time": 1798006020000,
+          "entry_price": "47158.71000000",
+          "exit_price": "47150.04000000",
+          "entry_second_trades": 56,
+          "stake": 20.0,
+          "result": "LOSS",
+          "profit": -20.0
+        },
+        {
+          "gale": 2,
+          "entry_time": 1798006023000,
+          "expiry_time": 1798006080000,
+          "entry_price": "47145.03000000",
+          "exit_price": "47119.01000000",
+          "entry_second_trades": 4,
+          "stake": 40.0,
+          "result": "LOSS",
+          "profit": -40.0
+        }
+      ]
+    },
+    {
+      "id": "BTCUSDT-1798005900000-5",
+      "symbol": "BTCUSDT",
+      "direction": "CALL",
+      "signal_time": 1798005900000,
+      "delay": 5,
+      "result": "LOSS",
+      "profit": -70.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798005905000,
+          "expiry_time": 1798005960000,
+          "entry_price": "47162.67000000",
+          "exit_price": "47161.10000000",
+          "entry_second_trades": 1,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798005965000,
+          "expiry_time": 1798006020000,
+          "entry_price": "47157.49000000",
+          "exit_price": "47150.04000000",
+          "entry_second_trades": 0,
+          "stake": 20.0,
+          "result": "LOSS",
+          "profit": -20.0
+        },
+        {
+          "gale": 2,
+          "entry_time": 1798006025000,
+          "expiry_time": 1798006080000,
+          "entry_price": "47134.25000000",
+          "exit_price": "47119.01000000",
+          "entry_second_trades": 1,
+          "stake": 40.0,
+          "result": "LOSS",
+          "profit": -40.0
         }
       ]
     }
