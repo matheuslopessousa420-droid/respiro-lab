@@ -1,7 +1,7 @@
 {
   "cursor": {
-    "BTCUSDT": 1798683900000,
-    "ETHUSDT": 1798683900000
+    "BTCUSDT": 1798687020000,
+    "ETHUSDT": 1798687020000
   },
   "cycles": [
     {
@@ -149931,6 +149931,226 @@
           "stake": 20.0,
           "result": "WIN",
           "profit": 17.0
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798685460000-0",
+      "symbol": "ETHUSDT",
+      "direction": "CALL",
+      "signal_time": 1798685460000,
+      "delay": 0,
+      "result": "WIN",
+      "profit": 7.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798685460000,
+          "expiry_time": 1798685520000,
+          "entry_price": "1652.05000000",
+          "exit_price": "1650.26000000",
+          "entry_second_trades": 34,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798685520000,
+          "expiry_time": 1798685580000,
+          "entry_price": "1650.26000000",
+          "exit_price": "1651.84000000",
+          "entry_second_trades": 16,
+          "stake": 20.0,
+          "result": "WIN",
+          "profit": 17.0
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798685460000-1",
+      "symbol": "ETHUSDT",
+      "direction": "CALL",
+      "signal_time": 1798685460000,
+      "delay": 1,
+      "result": "WIN",
+      "profit": 7.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798685461000,
+          "expiry_time": 1798685520000,
+          "entry_price": "1651.71000000",
+          "exit_price": "1650.26000000",
+          "entry_second_trades": 13,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798685521000,
+          "expiry_time": 1798685580000,
+          "entry_price": "1650.26000000",
+          "exit_price": "1651.84000000",
+          "entry_second_trades": 2,
+          "stake": 20.0,
+          "result": "WIN",
+          "profit": 17.0
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798685460000-3",
+      "symbol": "ETHUSDT",
+      "direction": "CALL",
+      "signal_time": 1798685460000,
+      "delay": 3,
+      "result": "WIN",
+      "profit": 7.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798685463000,
+          "expiry_time": 1798685520000,
+          "entry_price": "1651.71000000",
+          "exit_price": "1650.26000000",
+          "entry_second_trades": 0,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798685523000,
+          "expiry_time": 1798685580000,
+          "entry_price": "1650.23000000",
+          "exit_price": "1651.84000000",
+          "entry_second_trades": 7,
+          "stake": 20.0,
+          "result": "WIN",
+          "profit": 17.0
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798685460000-5",
+      "symbol": "ETHUSDT",
+      "direction": "CALL",
+      "signal_time": 1798685460000,
+      "delay": 5,
+      "result": "WIN",
+      "profit": 7.0,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798685465000,
+          "expiry_time": 1798685520000,
+          "entry_price": "1651.98000000",
+          "exit_price": "1650.26000000",
+          "entry_second_trades": 0,
+          "stake": 10.0,
+          "result": "LOSS",
+          "profit": -10.0
+        },
+        {
+          "gale": 1,
+          "entry_time": 1798685525000,
+          "expiry_time": 1798685580000,
+          "entry_price": "1650.23000000",
+          "exit_price": "1651.84000000",
+          "entry_second_trades": 122,
+          "stake": 20.0,
+          "result": "WIN",
+          "profit": 17.0
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798686780000-0",
+      "symbol": "ETHUSDT",
+      "direction": "PUT",
+      "signal_time": 1798686780000,
+      "delay": 0,
+      "result": "WIN",
+      "profit": 8.5,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798686780000,
+          "expiry_time": 1798686840000,
+          "entry_price": "1642.32000000",
+          "exit_price": "1641.58000000",
+          "entry_second_trades": 2,
+          "stake": 10.0,
+          "result": "WIN",
+          "profit": 8.5
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798686780000-1",
+      "symbol": "ETHUSDT",
+      "direction": "PUT",
+      "signal_time": 1798686780000,
+      "delay": 1,
+      "result": "WIN",
+      "profit": 8.5,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798686781000,
+          "expiry_time": 1798686840000,
+          "entry_price": "1642.32000000",
+          "exit_price": "1641.58000000",
+          "entry_second_trades": 31,
+          "stake": 10.0,
+          "result": "WIN",
+          "profit": 8.5
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798686780000-3",
+      "symbol": "ETHUSDT",
+      "direction": "PUT",
+      "signal_time": 1798686780000,
+      "delay": 3,
+      "result": "WIN",
+      "profit": 8.5,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798686783000,
+          "expiry_time": 1798686840000,
+          "entry_price": "1642.27000000",
+          "exit_price": "1641.58000000",
+          "entry_second_trades": 56,
+          "stake": 10.0,
+          "result": "WIN",
+          "profit": 8.5
+        }
+      ]
+    },
+    {
+      "id": "ETHUSDT-1798686780000-5",
+      "symbol": "ETHUSDT",
+      "direction": "PUT",
+      "signal_time": 1798686780000,
+      "delay": 5,
+      "result": "WIN",
+      "profit": 8.5,
+      "operations": [
+        {
+          "gale": 0,
+          "entry_time": 1798686785000,
+          "expiry_time": 1798686840000,
+          "entry_price": "1642.10000000",
+          "exit_price": "1641.58000000",
+          "entry_second_trades": 4,
+          "stake": 10.0,
+          "result": "WIN",
+          "profit": 8.5
         }
       ]
     }
